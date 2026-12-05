@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo ·  Huella de carbono </title>
+<link rel="icon" href="../images/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="nav"><a class="brand" href="../index.html"><img src="../images/logo.svg" alt="">Huella de carbono escolar </a>
+<nav aria-label="Principal"><a href="../index.html">Inicio</a><a href="../pages/simulador.html">Simulador</a><a href="../pages/modelo.html">Modelo</a><a href="../pages/datos.html">Datos</a></nav>
+<button id="theme" type="button">Tema</button></header>
+<main><div class="wrap"><section>
+<h1 style="font-size:clamp(2rem,4.5vw,3rem)">El modelo E(x , y)</h1>
+<p class="lead">Tres niveles relativos (1 = situación actual): x electricidad de red, y flota de combustión y z residuos a relleno.</p>
+<div class="cols"><div class="card"><h3>Versión lineal</h3><p>Reducir viajes no afecta a las otras fuentes.</p><div class="eq">E = E<sub>e</sub>x + E<sub>t</sub>y + E<sub>r</sub>z</div><p>Gradiente constante y sin puntos críticos.</p></div>
+<div class="card"><h3>Con acoplamiento</h3><p>Electrificar la flota carga la red (κ = 1.286).</p><div class="eq">E = E<sub>e</sub>x[1 + κ(1 − y)] + E<sub>t</sub>y + E<sub>r</sub>z</div><p>El producto x(1 − y) genera un paraboloide hiperbólico con punto silla.</p></div></div>
+<p><b>Región factible:</b> 0.40 ≤ x ≤ 1, 0.75 ≤ y ≤ 1, 0.60 ≤ z ≤ 1 (−60 % electricidad, −25 % transporte, −40 % residuos).</p>
+</section>
+<section><h2>Hallazgos</h2><div class="cols">
+<div class="card accent"><h3>Punto silla fuera de alcance</h3><p>Único punto crítico en (2.45, 1.78), con D = −522 &lt; 0. Es un escenario de crecimiento. Dentro de la región factible siempre hay una acción que baja E.</p></div>
+<div class="card accent"><h3>Extremos en los vértices</h3><p>Máximo: 103.1 (situación actual). Mínimo: 69.0 tCO₂e (−33 %) con las tres acciones al límite. La meta de −35 % no se alcanza.</p></div>
+<div class="card accent"><h3>Mayor derivada: transporte</h3><p>∇E = (17.8, 33.2, 29.3). Máximo descenso u* = (−0.37, −0.70, −0.61), con −47.7 por unidad.</p></div>
+<div class="card accent"><h3>Meta de −30 %</h3><p>Exige sumar residuos (z = 0.6) a transporte o electricidad. Sin tocar residuos el mínimo es 80.7.</p></div></div></section>
+<section><h2>Derivada direccional en P = (1, 1, 1)</h2>
+<div class="tw"><table><thead><tr><th>Dirección u</th><th>Acoplado</th><th>Lineal</th></tr></thead><tbody>
+<tr><td>Solo electricidad</td><td>−17.8</td><td>−17.8</td></tr><tr><td>Solo residuos</td><td>−29.3</td><td>−29.3</td></tr><tr><td>Solo transporte</td><td>−33.2</td><td>−56.1</td></tr><tr><td>Las tres por igual</td><td>−46.3</td><td>−59.5</td></tr><tr><td>Máximo descenso</td><td>−47.7</td><td>−65.7</td></tr></tbody></table></div>
+<h3 style="margin-top:22px">Sensibilidad</h3>
+<div class="tw"><table><thead><tr><th>Caso</th><th>Total</th><th>Mayor derivada</th></tr></thead><tbody>
+<tr><td>Base</td><td>103.1</td><td>Transporte (33.2)</td></tr><tr><td>Autos 15 %</td><td>83.7</td><td>Residuos (29.3)</td></tr><tr><td>80 000 kWh</td><td>120.9</td><td>Electricidad (35.5)</td></tr><tr><td>Distancia 2 km</td><td>75.1</td><td>Residuos (29.3)</td></tr></tbody></table></div>
+<p><a class="btn primary" href="simulador.html">Probarlo en el simulador</a></p></section></div></main>
+<footer><div class="wrap"><p>Estudio: «Huella de carbono de una escuela en el Estado de México: modelo matemático multivariable», @kique, 4 de diciembre de 2026. Los datos de la escuela son supuestos de referencia.</p></div></footer>
+<script src="../js/main.js"></script>
+</body></html>

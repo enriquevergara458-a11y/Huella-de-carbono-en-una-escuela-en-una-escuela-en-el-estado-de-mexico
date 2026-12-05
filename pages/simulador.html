@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador ·  Huella de carbono </title>
+<link rel="icon" href="../images/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="nav"><a class="brand" href="../index.html"><img src="../images/logo.svg" alt=""> Huella de carbono </a>
+<nav aria-label="Principal"><a href="../index.html">Inicio</a><a href="../pages/simulador.html">Simulador</a><a href="../pages/modelo.html">Modelo</a><a href="../pages/datos.html">Datos</a></nav>
+<button id="theme" type="button">Tema</button></header>
+<main>
+<div class="stage"><div class="wrap">
+<canvas id="scene" width="900" height="470" role="img" aria-label="Escena animada de la escuela, su calle, la red eléctrica y el relleno sanitario"></canvas>
+</div></div>
+<div class="wrap">
+<div class="dock">
+<div class="ctl"><label for="x">⚡ Electricidad (x) <span id="xv"></span></label><input id="x" type="range" min="0.2" max="2.8" step="0.01" value="1"><small>Factible: 0.40 a 1.00. Bajar x instala paneles solares.</small></div>
+<div class="ctl"><label for="y">🚌 Transporte (y) <span id="yv"></span></label><input id="y" type="range" min="0.5" max="2" step="0.01" value="1"><small>Factible: 0.75 a 1.00. Bajar y retira vehículos y suma peatones.</small></div>
+<div class="ctl"><label for="z">🗑️ Basura (z) <span id="zv"></span></label><input id="z" type="range" min="0.2" max="1.5" step="0.01" value="1"><small>Factible: 0.60 a 1.00. Bajar z achica el relleno.</small></div>
+</div>
+<div class="row"><button class="primary" id="run" type="button">▶ Correr un año de clases</button><span class="sans" id="yr" aria-live="polite" style="align-self:center;font-weight:700"></span></div>
+<div class="row" id="presets" aria-label="Escenarios"></div>
+<div class="row"><div class="seg" role="radiogroup" aria-label="Modelo"><input type="radio" name="m" id="mc" value="c" checked><label for="mc">Con acoplamiento</label><input type="radio" name="m" id="ml" value="l"><label for="ml">Lineal</label></div></div>
+<section style="padding-top:14px"><div class="two">
+<div class="card"><div class="big"><span id="E">0</span> <small>tCO₂e/año</small></div><div class="sans" id="delta" style="font-weight:700;margin-top:4px"></div><div class="stack" id="stack"></div><div class="legend" id="legend"></div><div class="msg" id="msg"></div></div>
+<div class="card"><h3>Gradiente en tu punto</h3><div class="tw"><table><thead><tr><th>Acción</th><th>∂E por unidad</th><th>u* (máx. descenso)</th></tr></thead><tbody id="grad"></tbody></table></div><p id="dd" style="margin:6px 0 0"></p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Curvas de nivel de E(x, y) con z actual</h3>
+<canvas id="cv" width="760" height="400" aria-label="Mapa de curvas de nivel de la emisión"></canvas>
+<p class="tag">Verde: menos emisión; rojo: más. Rectángulo amarillo: región factible. Cruz: punto silla. Punto blanco: tu escenario; la flecha apunta a −∇E. Toca o arrastra para mover el escenario.</p></div>
+<details class="card" style="margin-top:16px"><summary>Datos de la escuela (editables)</summary>
+<div class="dock" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+<div class="ctl"><label for="kwh">kWh/año</label><input id="kwh" type="number" value="40000" min="1000" step="1000"></div>
+<div class="ctl"><label for="d">km por sentido</label><input id="d" type="number" value="4" min="0.5" step="0.5"></div>
+<div class="ctl"><label for="auto">% en auto</label><input id="auto" type="number" value="30" min="0" max="60" step="5"></div>
+<div class="ctl"><label for="rs">kg basura/persona/día</label><input id="rs" type="number" value="0.25" min="0.05" step="0.05"></div>
+<div class="ctl"><label for="fer">FE residuos (tCO₂e/t)</label><input id="fer" type="number" value="0.915" min="0.1" step="0.05"></div></div>
+<div class="row"><button type="button" id="s1">Autos 15 %</button><button type="button" id="s2">80 000 kWh</button><button type="button" id="s3">Distancia 2 km</button><button type="button" id="s0">Datos base</button></div>
+<p class="tag">Con estos casos cambia la acción dominante, como en la tabla de sensibilidad del estudio.</p></details>
+</section></div></main>
+<footer><div class="wrap"><p>Estudio: «Huella de carbono de una escuela en el Estado de México: modelo matemático multivariable», @kique, 4 de diciembre de 2026. Los datos de la escuela son supuestos de referencia.</p></div></footer>
+<script src="../js/main.js"></script>
+<script src="../js/model.js"></script><script src="../js/simulador.js"></script></body></html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datos · Huella de carbono de una escuela en el Estado de Mexico</title>
+<link rel="icon" href="../images/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="nav"><a class="brand" href="../index.html"><img src="../images/logo.svg" alt="">Huella escolar</a>
+<nav aria-label="Principal"><a href="../index.html">Inicio</a><a href="../pages/simulador.html">Simulador</a><a href="../pages/modelo.html">Modelo</a><a href="../pages/datos.html">Datos</a></nav>
+<button id="theme" type="button">Tema</button></header>
+<main><div class="wrap"><section>
+<h1 style="font-size:clamp(2rem,4.5vw,3rem)">Datos y fuentes</h1>
+<p class="lead">Los factores de emisión son oficiales. Los datos propios de la escuela son supuestos de referencia que deben sustituirse por mediciones.</p>
+<div class="tw"><table><thead><tr><th>Dato</th><th>Valor</th><th>Fuente</th></tr></thead><tbody>
+<tr><td>Factor eléctrico</td><td>0.444 tCO₂e/MWh</td><td>CRE (2025), Aviso FESEN 2024</td></tr>
+<tr><td>Gasolina, móviles</td><td>0.0000693 t CO₂/MJ</td><td>SEMARNAT (2015), art. 6</td></tr>
+<tr><td>Diésel, móviles</td><td>0.0000741 t CO₂/MJ</td><td>SEMARNAT (2015)</td></tr>
+<tr><td>Energía por litro</td><td>gasolina 31.46 MJ/L; diésel 35.67 MJ/L</td><td>INECC e IMP (2014)</td></tr>
+<tr><td>basura Edo. Méx.</td><td>1.127 kg/hab/día</td><td>SEMARNAT (2026), tabla 10</td></tr>
+<tr><td>Relleno sanitario</td><td>0.915 tCO₂e/t</td><td>IPCC (2006), valores por defecto</td></tr></tbody></table></div>
+<h2 style="margin-top:30px">Escuela de referencia (supuestos)</h2>
+<p>640 personas (600 alumnos y 40 adultos), 200 días de clase, 4 km por sentido, 40 000 kWh/año y 0.25 kg de basura por persona al día. Transporte: 30 % auto, 35 % combi, 5 % autobús escolar y 30 % a pie o en bicicleta.</p>
+<div class="tw"><table><thead><tr><th>Medio</th><th>Personas por vehículo</th><th>km/L</th><th>Combustible</th></tr></thead><tbody>
+<tr><td>Auto particular</td><td>1.5</td><td>12</td><td>gasolina</td></tr><tr><td>Combi</td><td>12</td><td>5</td><td>diésel</td></tr><tr><td>Autobús escolar</td><td>30</td><td>3.5</td><td>diésel</td></tr></tbody></table></div>
+</section>
+<section><h2>Limitaciones</h2><p>Los kWh, distancias, reparto de transporte y kilos de basura son supuestos: hay que reemplazarlos con recibos de CFE, una encuesta de traslados y pesaje de residuos. El consumo de vehículos eléctricos (0.17, 0.50 y 1.00 kWh/km) y el elipsoide de esfuerzo son supuestos del ejercicio. El factor de residuos usa valores por defecto del IPCC para relleno sin captura de gas. Es una estimación de referencia, no un inventario certificado.</p></section>
+<section><h2>Referencias</h2>
+<p>Comisión Reguladora de Energía. (2025). <i>Aviso: Factor de emisión del Sistema Eléctrico Nacional 2024</i>.</p>
+<p>Grupo Intergubernamental de Expertos sobre el Cambio Climático. (2006). <i>Directrices del IPCC de 2006, vol. 5: Desechos</i>.</p>
+<p>INECC e IMP. (2014). <i>Factores de emisión para los diferentes tipos de combustibles fósiles y alternativos que se consumen en México</i>.</p>
+<p>SEMARNAT. (2015). <i>Acuerdo de metodologías para el cálculo de emisiones de gases o compuestos de efecto invernadero</i>. DOF.</p>
+<p>SEMARNAT. (2026). <i>Diagnóstico básico para la gestión integral de los residuos</i>.</p>
+<p>Stewart, J. (2018). <i>Cálculo de varias variables</i> (8.ª ed.). Cengage Learning.</p></section></div></main>
+<footer><div class="wrap"><p>Estudio: «Huella de carbono de una escuela en el Estado de México: modelo matemático multivariable»,  Los datos de la escuela son supuestos de referencia.</p></div></footer>
+<script src="../js/main.js"></script>
+</body></html>
